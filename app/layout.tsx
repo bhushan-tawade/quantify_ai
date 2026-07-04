@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Martian_Mono, Figtree, Geist } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
+import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+import { cn } from "@/lib/utils";
+
+
+import { Toaster } from "sonner"
+import Navbar from "@/components/landing/Navbar";
+import DarkVeil from "@/components/ui/DarkVeil";
+import DotField from "@/components/ui/DotField";
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: "--font-schibsted-grotesk",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const martianMono = Martian_Mono({
+  variable: "--font-martian-mono",
   subsets: ["latin"],
 });
 
@@ -25,9 +37,41 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={cn(
+        "min-h-screen",
+        "antialiased",
+        schibstedGrotesk.variable,
+        martianMono.variable,
+        geist.variable,
+        "font-sans",
+        "overflow-x-hidden"
+      )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-screen flex flex-col bg-black overflow-y-auto">
+
+        <header>
+          <Navbar />
+        </header>
+
+        <Toaster />
+
+        <div className="fixed inset-0 -z-10">
+          <DarkVeil
+
+            hueShift={322}
+            noiseIntensity={0.2}
+            scanlineIntensity={1}
+            speed={0.5}
+            scanlineFrequency={0}
+            warpAmount={0}
+          />
+        </div>
+
+        <main className="flex-1">
+          {children}
+        </main>
+
+      </body>
     </html>
   );
 }
