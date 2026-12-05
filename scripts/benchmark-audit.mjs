@@ -10,7 +10,7 @@
 import { writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 
-const baseUrl = (process.env.AUDIT_BASE_URL || "http://localhost:3000").replace(/\\/$/, "");
+const baseUrl = (process.env.AUDIT_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const runs = Math.max(1, Math.min(100, Number.parseInt(process.env.AUDIT_RUNS || "10", 10) || 10));
 const timeoutMs = Math.max(1000, Number.parseInt(process.env.AUDIT_TIMEOUT_MS || "90000", 10) || 90000);
 
