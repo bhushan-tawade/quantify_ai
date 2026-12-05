@@ -84,9 +84,9 @@ for (let i = 1; i <= runs; i++) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(timeoutMs),
     });
+    const raw = await response.text();
     const elapsedMs = Number((performance.now() - started).toFixed(2));
     durations.push(elapsedMs);
-    const raw = await response.text();
     let data;
     try { data = JSON.parse(raw); } catch { data = null; }
     const validationErrors = response.ok ? validateAudit(data) : [];
