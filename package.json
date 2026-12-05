@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "benchmark:audit": "node scripts/benchmark-audit.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
